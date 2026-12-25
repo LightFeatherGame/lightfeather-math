@@ -6,7 +6,7 @@
 
 namespace lightfeather {
 
-inline constexpr const char* kMathVersion = "1.0.0";
+inline constexpr const char* kMathVersion = "1.1.0";
 
 struct Vec2 {
     float x = 0.0f;
@@ -230,6 +230,21 @@ inline Mat4 PerspectiveFovLH(float fovYRadians, float aspect, float nearZ, float
     out.m[11] = 1.0f;
     out.m[14] = -nearZ * farZ / (farZ - nearZ);
     out.m[15] = 0.0f;
+    return out;
+}
+// Left-handed orthographic projection with NDC depth in [0, 1].
+inline Mat4 OrthographicOffCenterLH(float left, float right, float bottom, float top, float nearZ, float farZ) {
+    Mat4 out;
+    const float rw = 1.0f / (right - left);
+    const float rh = 1.0f / (top - bottom);
+    const float rz = 1.0f / (farZ - nearZ);
+    out.m[0] = 2.0f * rw;
+    out.m[5] = 2.0f * rh;
+    out.m[10] = rz;
+    out.m[12] = -(right + left) * rw;
+    out.m[13] = -(top + bottom) * rh;
+    out.m[14] = -nearZ * rz;
+    out.m[15] = 1.0f;
     return out;
 }
 
