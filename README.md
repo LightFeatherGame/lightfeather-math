@@ -1,5 +1,5 @@
-# lightfeather-math
-> **Версия 1.3.0** · [CHANGELOG](CHANGELOG.md) · [Лицензия MIT](LICENSE) · [Релизы](https://github.com/LightFeatherGame/lightfeather-math/releases)
+﻿# lightfeather-math
+> **Версия 1.4.0** · [CHANGELOG](CHANGELOG.md) · [Лицензия MIT](LICENSE) · [Релизы](https://github.com/LightFeatherGame/lightfeather-math/releases)
 
 [![Build](https://github.com/LightFeatherGame/lightfeather-math/actions/workflows/build.yml/badge.svg)](https://github.com/LightFeatherGame/lightfeather-math/actions/workflows/build.yml)
 

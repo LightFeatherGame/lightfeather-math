@@ -31,7 +31,7 @@
 
 namespace lightfeather {
 
-inline constexpr const char* kMathVersion = "1.3.0";
+inline constexpr const char* kMathVersion = "1.4.0";
 
 inline constexpr float kPi = 3.14159265358979323846f;
 inline constexpr float kTau = 6.28318530717958647692f;
@@ -96,6 +96,10 @@ LF_MATH_FORCEINLINE constexpr bool ApproxEqual(float a, float b, float epsilon =
 LF_MATH_FORCEINLINE constexpr float Abs(float v) noexcept { return v < 0.0f ? -v : v; }
 LF_MATH_FORCEINLINE constexpr int Abs(int v) noexcept { return v < 0 ? -v : v; }
 LF_MATH_FORCEINLINE constexpr float Sign(float v) noexcept { return v > 0.0f ? 1.0f : (v < 0.0f ? -1.0f : 0.0f); }
+LF_MATH_FORCEINLINE constexpr float Square(float v) noexcept { return v * v; }
+LF_MATH_FORCEINLINE constexpr bool AlmostZero(float v, float epsilon = kEpsilon) noexcept {
+    return v <= epsilon && v >= -epsilon;
+}
 LF_MATH_FORCEINLINE constexpr float Step(float edge, float x) noexcept { return x < edge ? 0.0f : 1.0f; }
 
 LF_MATH_FORCEINLINE constexpr float SmoothStep(float edge0, float edge1, float t) noexcept {
@@ -268,6 +272,19 @@ LF_MATH_FORCEINLINE constexpr Vec2 MoveTowards(const Vec2& current, const Vec2& 
     if (maxDelta <= 0.0f || d2 <= maxDelta * maxDelta) return target;
     return current + (target - current) * (maxDelta / std::sqrt(d2));
 }
+
+LF_MATH_FORCEINLINE Vec2 ClampLength(const Vec2& v, float maxLength) noexcept {
+    if (maxLength <= 0.0f) return { 0.0f, 0.0f };
+    const float lenSq = LengthSq(v);
+    const float maxSq = maxLength * maxLength;
+    if (lenSq <= maxSq || lenSq <= kNormalizeEpsilonSq) return v;
+    return v * (maxLength / std::sqrt(lenSq));
+}
+
+inline constexpr Vec2 kVec2Zero{ 0.0f, 0.0f };
+inline constexpr Vec2 kVec2One{ 1.0f, 1.0f };
+inline constexpr Vec2 kVec2UnitX{ 1.0f, 0.0f };
+inline constexpr Vec2 kVec2UnitY{ 0.0f, 1.0f };
 
 struct Rect {
     float x = 0.0f; // center x
@@ -485,6 +502,20 @@ LF_MATH_FORCEINLINE constexpr Vec3 MoveTowards(const Vec3& current, const Vec3& 
     if (maxDelta <= 0.0f || d2 <= maxDelta * maxDelta) return target;
     return current + (target - current) * (maxDelta / std::sqrt(d2));
 }
+
+LF_MATH_FORCEINLINE Vec3 ClampLength(const Vec3& v, float maxLength) noexcept {
+    if (maxLength <= 0.0f) return { 0.0f, 0.0f, 0.0f };
+    const float lenSq = LengthSq(v);
+    const float maxSq = maxLength * maxLength;
+    if (lenSq <= maxSq || lenSq <= kNormalizeEpsilonSq) return v;
+    return v * (maxLength / std::sqrt(lenSq));
+}
+
+inline constexpr Vec3 kVec3Zero{ 0.0f, 0.0f, 0.0f };
+inline constexpr Vec3 kVec3One{ 1.0f, 1.0f, 1.0f };
+inline constexpr Vec3 kVec3UnitX{ 1.0f, 0.0f, 0.0f };
+inline constexpr Vec3 kVec3UnitY{ 0.0f, 1.0f, 0.0f };
+inline constexpr Vec3 kVec3UnitZ{ 0.0f, 0.0f, 1.0f };
 
 // Column-major 4x4 matrix: m[column * 4 + row]. Matches HLSL column_major
 // constant buffers, so `mul(matrix, vector)` in shaders behaves like

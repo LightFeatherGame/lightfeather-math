@@ -307,6 +307,26 @@ void TestQuat() {
     CheckFloat(Length(Slerp(q, q2, 0.3f)), 1.0f, 1e-5f, "Slerp unit length");
 }
 
+void TestV14Helpers() {
+    Check(ApproxEqual(Square(-3.0f), 9.0f), "Square");
+    Check(AlmostZero(0.0f), "AlmostZero zero");
+    Check(AlmostZero(1e-7f), "AlmostZero tiny");
+    Check(!AlmostZero(0.01f), "AlmostZero rejects large");
+
+    const Vec2 clamped2 = ClampLength(Vec2{ 3.0f, 4.0f }, 2.5f);
+    Check(ApproxEqual(Length(clamped2), 2.5f), "ClampLength Vec2 magnitude");
+    Check(ApproxEqual(clamped2.x, 1.5f) && ApproxEqual(clamped2.y, 2.0f), "ClampLength Vec2 direction");
+    Check(ApproxEqual(ClampLength(Vec2{ 1.0f, 0.0f }, 5.0f).x, 1.0f), "ClampLength Vec2 no-op");
+
+    const Vec3 clamped3 = ClampLength(Vec3{ 0.0f, 6.0f, 8.0f }, 5.0f);
+    Check(ApproxEqual(Length(clamped3), 5.0f), "ClampLength Vec3 magnitude");
+    Check(ApproxEqual(clamped3.y, 3.0f) && ApproxEqual(clamped3.z, 4.0f), "ClampLength Vec3 direction");
+
+    Check(ApproxEqual(kVec2Zero.x, 0.0f) && ApproxEqual(kVec2One.x, 1.0f), "Vec2 constants");
+    Check(ApproxEqual(kVec2UnitX.x, 1.0f) && ApproxEqual(kVec2UnitY.y, 1.0f), "Vec2 unit constants");
+    Check(ApproxEqual(kVec3UnitX.x, 1.0f) && ApproxEqual(kVec3UnitY.y, 1.0f) && ApproxEqual(kVec3UnitZ.z, 1.0f), "Vec3 unit constants");
+}
+
 void TestGeometry() {
     const AABB box = AABB::FromCenterSize(Vec3{ 1.0f, 2.0f, 3.0f }, Vec3{ 4.0f, 6.0f, 8.0f });
     CheckVec3(box.min, Vec3{ -1.0f, -1.0f, -1.0f }, 1e-5f, "AABB min");
@@ -381,6 +401,7 @@ int main() {
     TestQuat();
     TestGeometry();
     TestRandom();
+    TestV14Helpers();
     if (g_failures != 0) {
         std::cerr << g_failures << " test(s) failed\n";
         return 1;

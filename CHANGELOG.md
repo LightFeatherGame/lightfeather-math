@@ -4,6 +4,15 @@ All notable changes to this project are documented in this file.
 Format based on [Keep a Changelog](https://keepachangelog.com/ru/1.1.0/),
 versioning follows [Semantic Versioning](https://semver.org/lang/ru/).
 
+## [1.4.0] - 2026-12-26
+
+### Added
+- Scalar helpers: `Square`, `AlmostZero`.
+- `Vec2`/`Vec3`: `ClampLength` and common direction constants (`kVec2Zero/One/UnitX/UnitY`, `kVec3Zero/One/UnitX/UnitY/UnitZ`).
+
+### Changed
+- CMake package version and `kMathVersion` updated to 1.4.0.
+
 ## [1.3.0] - 2026-12-26
 
 ### Added
